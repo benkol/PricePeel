@@ -3,6 +3,7 @@
 //   screenshot-2-details.png      1280x800  a hovered corner with shipping and variant details
 //   screenshot-3-progress.png     1280x800  the progress corners while cards are being checked
 //   promo-tile-440x280.png         440x280  small promo tile
+//   marquee-1400x560.png          1400x560  marquee promo tile (the store's featured banner)
 // Each scene is a demo page that runs the extension's real src/analyze.js, src/content.js and
 // src/label.css against a scripted stand-in for src/bridge.js, so the corners are the genuine UI.
 // Product photos are AliExpress product photos or local illustrations; titles and prices are made up.
@@ -208,6 +209,23 @@ setTimeout(() => { const c = document.querySelector('.demo-hover-target'); if (c
       </div>
       <div class="stage"><div class="grid" style="grid-template-columns: repeat(3, 250px)">${cards.map((p) => card(p, 250)).join('')}</div></div>
     </div>`, bridgeScript(planOf(cards, modes), { limitFor: 34000 })),
+  });
+}
+
+{ // marquee: the store's featured banner
+  const cards = [P.watch, P.drone, P.brush];
+  scenes.push({
+    file: 'marquee-1400x560.png', size: [1400, 560],
+    html: page('PricePeel', `<div class="scene" style="width:1400px;height:560px">
+      <div class="side" style="width:560px;padding:0 48px 0 72px;justify-content:center">
+        <div class="brand"><img src="/${icon}">PricePeel</div>
+        <h1 style="font-size:48px;margin:32px 0 16px">See what the photo <em>really</em> costs</h1>
+        <p style="font-size:19px">Real prices for AliExpress search results, not the price of a cheap accessory.</p>
+      </div>
+      <div class="stage"><div class="grid" style="grid-template-columns: repeat(3, 240px)">${
+        cards.map((p) => card(p, 240, p === P.drone ? 'demo-hover-target' : '')).join('')}</div></div>
+    </div>`, bridgeScript(planOf(cards)) + `
+setTimeout(() => { const c = document.querySelector('.demo-hover-target'); if (c) c.classList.add('demo-hover'); }, 1500);`),
   });
 }
 

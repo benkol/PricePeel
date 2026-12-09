@@ -43,7 +43,7 @@ Copy these into the Chrome Web Store Developer Dashboard. Limits are noted where
   2. `store/images/screenshot-2-details.png`: a hovered corner with the real price and variant names.
   3. `store/images/screenshot-3-progress.png`: the progress corners while products are checked.
 - Small promo tile (440×280): `store/images/promo-tile-440x280.png`
-- Marquee 1400×560: optional.
+- Marquee promo tile (1400×560): `store/images/marquee-1400x560.png`, used if the store features PricePeel in its banner carousel.
 
 **Homepage URL:** `https://pricepeel.benkol.com/`  
 **Support URL:** `https://pricepeel.benkol.com/contact/`

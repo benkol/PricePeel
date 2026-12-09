@@ -24,7 +24,7 @@ All made; regenerate with `node tools/make-store-images.js` after changing the l
 - [x] Store icon: `icons/icon-128.png`
 - [x] Screenshots, 1280×800: `store/images/screenshot-1-real-prices.png`, `screenshot-2-details.png`, `screenshot-3-progress.png`
 - [x] Small promo tile, 440×280: `store/images/promo-tile-440x280.png`
-- [ ] Optional: marquee, 1400×560
+- [x] Marquee promo tile, 1400×560: `store/images/marquee-1400x560.png`
 
 ## Dashboard
 - [ ] **Package:** upload `dist/pricepeel-<version>.zip`.
