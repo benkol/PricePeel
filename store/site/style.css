@@ -36,7 +36,7 @@ header {
   color: #fff;
 }
 .bar {
-  max-width: 760px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 14px 16px;
   display: flex;
@@ -58,10 +58,56 @@ th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px
 code { font-size: 14px; }
 footer { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; font-size: 13px; color: var(--muted); }
 
-/* home */
-.hero { display: flex; gap: 28px; align-items: center; margin-bottom: 28px; }
-.hero img { width: 112px; height: 112px; flex: none; }
-.hero p { margin: 0; font-size: 18px; color: var(--muted); }
+/* home: hero */
+.hero-band {
+  background: linear-gradient(150deg, var(--slate), var(--slate-deep));
+  color: #fff;
+  overflow: hidden;
+}
+.hero-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #ffb766; }
+.hero-copy h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 18px; }
+.hero-copy h1 s { text-decoration-thickness: 3px; text-decoration-color: #ff9a2e; color: #b9c4ce; }
+.hero-copy h1 em { font-style: normal; color: #ff9a2e; white-space: nowrap; }
+.lede { font-size: 18px; color: #d4dbe2; margin: 0 0 26px; max-width: 34em; }
+.hero-actions { margin: 0 0 14px; }
+.button.big { font-size: 18px; padding: 14px 26px; border-radius: 10px; background: #f07000; box-shadow: 0 8px 24px rgba(240, 112, 0, 0.35); }
+.trust { margin: 0; font-size: 14px; color: #aeb9c4; }
+.trust a { color: #fff; }
+
+/* the demo cards use the extension's own peel styles (peel.css) */
+.hero-demo { position: relative; height: 430px; }
+.demo-card {
+  position: absolute;
+  width: 280px;
+  background: #fff;
+  color: #1d2530;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.demo-card.back { width: 230px; right: 0; top: 0; transform: rotate(5deg); opacity: 0.9; }
+.demo-card.front { left: 4%; top: 46px; transform: rotate(-3deg); }
+.demo-img { position: relative; aspect-ratio: 1; overflow: hidden; background: #eee; }
+.demo-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.demo-title { padding: 10px 14px 2px; height: 42px; overflow: hidden; color: #444; }
+.demo-price { padding: 4px 14px 14px; font-size: 20px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; }
+.demo-note { font-size: 12px; font-weight: 600; color: #8a94a0; }
+.demo-card.back .demo-title { font-size: 12px; height: 38px; }
+.demo-card.back .demo-price { font-size: 17px; }
+
+/* home: body */
+h2.first { margin-top: 8px; }
 .shot { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; margin: 24px 0; }
 .button {
   display: inline-block;
@@ -77,7 +123,6 @@ footer { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; font-size: 13px
 }
 .button:hover { filter: brightness(1.08); }
 .button.secondary { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
-.hero p.cta { margin-top: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 ul.points { padding-left: 20px; }
 ul.points li { margin: 6px 0; }
@@ -99,9 +144,16 @@ textarea { min-height: 150px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
 .hidden { position: absolute; left: -9999px; }
 
+@media (max-width: 820px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; padding-bottom: 40px; }
+  .hero-demo { height: 400px; max-width: 420px; width: 100%; margin: 0 auto; }
+}
 @media (max-width: 560px) {
-  .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .hero img { width: 80px; height: 80px; }
+  .hero-demo { height: 360px; }
+  .demo-card { width: 240px; }
+  .demo-card.back { width: 190px; }
+  .demo-card.front { left: 10px; top: 40px; }
+  .lede { font-size: 17px; }
   h1 { font-size: 26px; }
   nav { gap: 12px; }
   .brand span { display: none; }

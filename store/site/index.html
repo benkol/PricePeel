@@ -7,25 +7,67 @@
 <meta name="description" content="PricePeel is a free Chrome extension that shows the real price of the item in the photo on AliExpress search results, not the price of a cheap accessory variant.">
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/peel.css">
 </head>
 <body>
 <header><div class="bar">
   <a class="brand" href="/"><img src="/icon.png" alt=""><span>PricePeel</span></a>
   <nav><a href="/" aria-current="page">Home</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="https://github.com/benkol/PricePeel">GitHub</a></nav>
 </div></header>
-<main>
-  <div class="hero">
-    <img src="/icon.png" alt="PricePeel icon">
-    <div>
-      <h1>See what the photo really costs</h1>
-      <p>A free Chrome extension for AliExpress search results.</p>
-      <p class="cta"><a class="button" href="https://chromewebstore.google.com/detail/pricepeel-%E2%80%93-real-prices-f/gmelcjdfagmgjphjnbemeioofkhoeocl">Add to Chrome – it's free</a></p>
+<section class="hero-band">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Free Chrome extension for AliExpress</p>
+      <h1>That <s>$2.15</s> toy gun is really <em>$12.29</em>.</h1>
+      <p class="lede">Many AliExpress listings show the price of a cheap accessory next to a photo of the full product.
+      PricePeel peels back the corner of every search result to show what the item in the photo really costs.</p>
+      <p class="hero-actions"><a class="button big" href="https://chromewebstore.google.com/detail/pricepeel-%E2%80%93-real-prices-f/gmelcjdfagmgjphjnbemeioofkhoeocl">Add to Chrome – it's free</a></p>
+      <p class="trust">No account · No tracking · <a href="https://github.com/benkol/PricePeel">Open source</a></p>
+    </div>
+    <div class="hero-demo" aria-label="Example: a toy gun listed at US $2.15, with PricePeel's corner showing its real price, $12.29">
+      <div class="demo-card back pricepeel-card" aria-hidden="true">
+        <div class="demo-img"><img src="/images/hero-m416.webp" alt="" width="480" height="480">
+          <div class="pricepeel-peel pricepeel-ship-only">
+            <div class="pricepeel-peel-under"><div class="pricepeel-peel-text">
+              <div class="pricepeel-peel-title">Total</div>
+              <div class="pricepeel-peel-price"><span class="pricepeel-peel-cur">$</span>43<span class="pricepeel-peel-dec">.18</span></div>
+              <div class="pricepeel-peel-more"><div>$40.19 + $2.99 ship</div></div>
+            </div></div>
+            <svg class="pricepeel-peel-flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="flap-1" gradientUnits="userSpaceOnUse" x1="30" y1="70" x2="59" y2="41">
+              <stop offset="0" stop-color="#f2f2f2"/><stop offset="0.35" stop-color="#ffffff"/><stop offset="0.68" stop-color="#e4e4e4"/>
+              <stop offset="0.9" stop-color="#ababab"/><stop offset="1" stop-color="#8c8c8c"/></linearGradient></defs>
+            <path fill="url(#flap-1)" d="M0 0 C24 0 100 76 100 100 C96 84 70 71 30 70 C29 30 16 4 0 0 Z"/>
+          </svg>
+          </div>
+        </div>
+        <div class="demo-title">M416 Electric Gel Blaster Rifle, Manual/Auto Mode</div>
+        <div class="demo-price">US $40.19</div>
+      </div>
+      <div class="demo-card front pricepeel-card" id="hero-card">
+        <div class="demo-img"><img src="/images/hero-kit.webp" alt="" width="480" height="480">
+          <div class="pricepeel-peel pricepeel-trick">
+            <div class="pricepeel-peel-under"><div class="pricepeel-peel-text">
+              <div class="pricepeel-peel-title">Real price</div>
+              <div class="pricepeel-peel-price"><span class="pricepeel-peel-cur">$</span>12<span class="pricepeel-peel-dec">.29</span></div>
+              <div class="pricepeel-peel-more"><div>“Blue Model A”</div><div><span class="pricepeel-dim">not</span> “20PCS bullets”</div></div>
+            </div></div>
+            <svg class="pricepeel-peel-flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="flap-2" gradientUnits="userSpaceOnUse" x1="30" y1="70" x2="59" y2="41">
+              <stop offset="0" stop-color="#f2f2f2"/><stop offset="0.35" stop-color="#ffffff"/><stop offset="0.68" stop-color="#e4e4e4"/>
+              <stop offset="0.9" stop-color="#ababab"/><stop offset="1" stop-color="#8c8c8c"/></linearGradient></defs>
+            <path fill="url(#flap-2)" d="M0 0 C24 0 100 76 100 100 C96 84 70 71 30 70 C29 30 16 4 0 0 Z"/>
+          </svg>
+          </div>
+        </div>
+        <div class="demo-title">Creative Building Blocks Soft Bullet Toy Pistol, DIY Foam Dart Gun Kit</div>
+        <div class="demo-price">US $2.15 <span class="demo-note">the listed price</span></div>
+      </div>
     </div>
   </div>
-
-  <p>Many AliExpress listings show the price of their cheapest variant, like a bag of bullets, a refill or a single piece,
-  next to a photo of the full product. PricePeel peels back the corner of each search result photo to reveal what the
-  pictured item really costs.</p>
+</section>
+<main>
+  <h2 class="first">What you see on AliExpress</h2>
 
   <img class="shot" src="/images/screenshot.png" alt="AliExpress search results with PricePeel's orange corners showing the real prices">
 
@@ -39,6 +81,7 @@
   <p class="actions"><a class="button" href="https://chromewebstore.google.com/detail/pricepeel-%E2%80%93-real-prices-f/gmelcjdfagmgjphjnbemeioofkhoeocl">Get PricePeel from the Chrome Web Store</a>
   <a class="button secondary" href="/contact/">Questions or a wrong price? Get in touch</a></p>
 </main>
+<script src="/hero.js" defer></script>
 <footer>PricePeel is an independent project and is not affiliated with, endorsed by or sponsored by AliExpress or Alibaba Group.</footer>
 </body>
 </html>
