@@ -15,13 +15,13 @@ Copy these into the Chrome Web Store Developer Dashboard. Limits are noted where
 
 **Description:**
 
-> Ever clicked an AliExpress listing for $2.15, only to find that's the price of a bag of bullets and the toy gun in the photo costs $12.29?
+> Ever clicked an AliExpress listing for $3.49, only to find that's the price of spare propellers and the drone in the photo costs $38.90?
 >
 > Many listings show the price of their cheapest variant (an accessory, a refill, a single piece) next to a photo of the full product. PricePeel peels back the corner of each search result photo to reveal what the pictured item really costs.
 >
 > HOW IT WORKS
 > • Looks at each product you scroll to and compares all its variants.
-> • Works out which variant is the item in the photo, by matching the photo and spotting cheap accessory variants ("20PCS bullets", "1 magazine", "24pcs").
+> • Works out which variant is the item in the photo, by matching the photo and spotting cheap accessory variants ("spare propellers", "replacement heads", "24pcs").
 > • If the listed price belongs to something else, the photo's corner peels back to show the real price. Hover it for details: shipping, the total, and which variant the listed price was really for.
 > • Shipping is added for regular items, not for Choice or Bundle deals.
 > • Knows that a "10pcs" pack or a "set of 6" isn't a trick, just more of the same.

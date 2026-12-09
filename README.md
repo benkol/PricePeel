@@ -2,7 +2,7 @@
 
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/pricepeel-%E2%80%93-real-prices-f/gmelcjdfagmgjphjnbemeioofkhoeocl)** · Website: https://pricepeel.benkol.com/ · [Privacy policy](https://pricepeel.benkol.com/privacy/) · [Contact](https://pricepeel.benkol.com/contact/)
 
-A Chrome extension for AliExpress search results and the homepage product feed. Some listings show the price of a cheap accessory variant (bullets, a magazine, "24pcs") while the photo shows the main product. The extension peels back the top-right corner of the thumbnail to reveal the price of the item in the photo. AliExpress's own price stays where it is.
+A Chrome extension for AliExpress search results and the homepage product feed. Some listings show the price of a cheap accessory variant (spare propellers, replacement heads, "24pcs") while the photo shows the main product. The extension peels back the top-right corner of the thumbnail to reveal the price of the item in the photo. AliExpress's own price stays where it is.
 
 | Corner | Meaning |
 |---|---|
@@ -21,7 +21,7 @@ Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/pric
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select this folder (the one that contains `manifest.json`).
-4. Open or reload an AliExpress search page, e.g. `https://he.aliexpress.com/w/wholesale-toy-gun.html`.
+4. Open or reload an AliExpress search page, e.g. `https://www.aliexpress.com/w/wholesale-mini-drone.html`.
 
 After editing any file, click the reload icon on the extension's card and refresh the AliExpress tab.
 

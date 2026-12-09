@@ -5,7 +5,7 @@
 //   promo-tile-440x280.png         440x280  small promo tile
 // Each scene is a demo page that runs the extension's real src/analyze.js, src/content.js and
 // src/label.css against a scripted stand-in for src/bridge.js, so the corners are the genuine UI.
-// Product photos and titles are real AliExpress listings; trick prices come from the README examples.
+// Product photos are AliExpress product photos or local illustrations; titles and prices are made up.
 // Usage: node tools/make-store-images.js   (needs Google Chrome installed)
 //        node tools/make-store-images.js --serve   (serve the demo pages for inspection instead)
 'use strict';
@@ -31,20 +31,23 @@ if (!CHROME) { console.error('Google Chrome not found.'); process.exit(1); }
 const IMG = (id) => `https://ae-pic-a1.aliexpress-media.com/kf/${id}_480x480.jpg`;
 
 // ---------- demo products ----------
+// Photos: AliExpress product photos (img), or local illustrations (file, under store/site/images).
+// Titles, IDs and prices are made up for the demo; the trick prices follow the README's pattern.
 // trick: [listed variant, listed price, real variant, real price]; ship: shipping fee (0 = free / not added)
+const LOCAL = (f) => path.join(root, 'store', 'site', 'images', f);
 const P = {
-  toyKit: { id: '1005013130557216', img: IMG('Sef4bfdc5851248dab9f59f994bc135c2g.jpg'), title: 'Creative Building Blocks Soft Bullet Toy Pistol, DIY Foam Dart Gun Kit', sold: '1,000+ sold', choice: true, trick: ['20PCS bullets', 2.15, 'Blue Model A', 12.29] },
-  pistol: { id: '1005011849049774', img: IMG('Seefb054217834845999117ae4c49402bu.jpg'), title: 'Toy Pistol Manual Handgun Foam Dart Blaster Shooting Model', sold: '600+ sold', choice: true, trick: ['24pcs', 4.22, '8689E', 23.99] },
-  eagle: { id: '1005012910727845', img: IMG('S6d6ea260c2014e3bb60b759576f8d7821.jpg'), title: 'Desert Eagle Soft Bullet Toy Gun, Shell Ejection Foam Darts Pistol', sold: '300+ sold', ship: 1.99, trick: ['10sets', 4.49, 'White-Gold', 20.05] },
-  m416a: { id: '1005007011779261', img: IMG('S52c41434103f4ab5be67de1dd27fdcfbx.jpg'), title: 'M416 Electric Gel Blaster Rifle, Manual/Auto Mode', sold: '202 sold', price: 40.19 },
-  tec9: { id: '1005007011779262', img: IMG('S784d2c479aa449a487171f51beb49ab4W.jpg'), title: 'High-performance TEC-9 Gel Ball Toy Gun, Modular Battery', sold: '130 sold', price: 47.57, ship: 2.99 },
-  blaster: { id: '1005007011779263', img: IMG('S8bdecd982b41443584add007392f07921.png'), title: 'Gel Blaster Electric Gun M416, Outdoor Shooting Toy', sold: '1,000+ sold', price: 34.16 },
-  rifle: { id: '1005007011779264', img: IMG('S0e1760261a934556ac6d250239825bf5a.jpg'), title: 'M416 Electric Blaster Gun Toy, Rechargeable Automatic', sold: '500+ sold', price: 13.95 },
-  m416b: { id: '1005007011779265', img: IMG('S4fe7dc4e3c444e2491fbf075db48ded47.jpg'), title: 'M416 Gun Toy Outdoor Electric Blaster, Gel Bullet Shooting', sold: '1,000+ sold', price: 37.18, ship: 3.49 },
-  slr: { id: '1005007011779266', img: IMG('S8cb1d0c370ff43cd9b18049631c28852N.png'), title: 'SLR Nylon Electric Gel Ball Blasting Toy Gun', sold: '237 sold', price: 48.26 },
-  ebb: { id: '1005007011779267', img: IMG('Sabfe6b8ed3e74aee9d559f399d4153d6E.jpg'), title: 'M416 Ultimate EBB Auto Gel Blaster, High Speed', sold: '600+ sold', price: 39.14 },
-  plasma: { id: '1005007011779268', img: IMG('S8ef67a0604a040078bb2463d9e8d5ded8.jpg'), title: 'High Power Plasma Auto Gel Blaster with Scope', sold: '11 sold', price: 97.55 },
-  m416c: { id: '1005007011779269', img: IMG('S1e357bd078744d9cb82ea0760f162bebd.jpg'), title: 'M416 Electric Gel Ball Blaster, High-Speed Summer Toy', sold: '124 sold', price: 30.46 },
+  drone: { id: '1005000000000001', file: LOCAL('hero-drone.jpg'), title: 'Mini Foldable Camera Drone, 4K HD, with Remote Control', sold: '1,000+ sold', choice: true, trick: ['Spare propellers', 3.49, 'Drone + 2 batteries', 38.90] },
+  brush: { id: '1005000000000002', img: IMG('Sb1c3655949eb46f285548dfbcded10f4c.jpg'), title: 'Sonic Electric Toothbrush, USB Rechargeable, 6 Modes', sold: '600+ sold', ship: 1.49, trick: ['Replacement heads x4', 2.89, 'Toothbrush + 4 heads', 16.49] },
+  vacuum: { id: '1005000000000003', img: IMG('S4cb49e9412af4c63970765636392fa32w.jpg'), title: 'Smart Robot Vacuum Cleaner, Sweep and Mop, App Control', sold: '300+ sold', choice: true, trick: ['Side brushes x6', 3.99, 'Robot vacuum', 54.90] },
+  watch: { id: '1005000000000004', img: IMG('S4e203886e503440ab74ccf4f9e0de3f9v.jpg'), title: 'Smart Watch, 1.96" Display, Calls, Heart Rate, Sports Modes', sold: '1,000+ sold', price: 22.99 },
+  keys: { id: '1005000000000005', img: IMG('Sf06ffa6987394e26a84dcee35100e9640.jpg'), title: 'Wireless Mechanical Keyboard, 75% Layout, Hot-Swappable', sold: '237 sold', price: 39.14, ship: 2.99 },
+  lamp: { id: '1005000000000006', img: IMG('Sf9aa918a51d54e4ea465fa15afb5431d7.png'), title: 'Cordless Table Lamp, Touch Dimmable, Rechargeable', sold: '500+ sold', price: 18.75 },
+  earbuds: { id: '1005000000000007', file: LOCAL('hero-earbuds.jpg'), title: 'Wireless Earbuds with Charging Case, Bluetooth 5.3', sold: '1,000+ sold', price: 19.99, ship: 2.49 },
+  projector: { id: '1005000000000008', img: IMG('S3b3a0253197a4d34a527e61ee9083227F.png'), title: 'Mini Portable Projector, 4K Support, WiFi and Bluetooth', sold: '124 sold', price: 45.90 },
+  lamps: { id: '1005000000000009', img: IMG('S77393dd9de934b739520aad2dbf73732M.jpeg'), title: 'Metal Table Lamps, Touch Control, Set for Living Room', sold: '202 sold', price: 24.30 },
+  white: { id: '1005000000000010', img: IMG('S6a85e0d8e06f4c3d9444775bb82e45d36.jpg'), title: 'Compact 60% Keyboard, RGB Backlight, White', sold: '600+ sold', price: 21.60 },
+  lantern: { id: '1005000000000011', img: IMG('S16a7902f6c154953a96341d8b16a00e1F.jpg'), title: 'Solar Camping Lantern, Rechargeable, Power Bank', sold: '130 sold', price: 13.95 },
+  desk: { id: '1005000000000012', img: IMG('Sc273538495d44e80bebf912d7f732642k.png'), title: 'LED Desk Lamp with Clamp, Adjustable Arm, Eye Care', sold: '11 sold', price: 27.40 },
 };
 const listed = (p) => (p.trick ? p.trick[1] : p.price);
 const money = (n) => `US $${n.toFixed(2)}`;
@@ -149,7 +152,7 @@ const icon = 'icons/icon-128.png';
 const scenes = [];
 
 { // 1. results grid with real-price corners
-  const cards = [P.toyKit, P.m416a, P.pistol, P.tec9, P.eagle, P.blaster];
+  const cards = [P.drone, P.watch, P.brush, P.keys, P.vacuum, P.lamp];
   scenes.push({
     file: 'screenshot-1-real-prices.png', size: [1280, 800],
     html: page('PricePeel', `<div class="scene">
@@ -166,7 +169,7 @@ const scenes = [];
 }
 
 { // 2. hovered corner with details
-  const cards = [P.m416a, P.toyKit, P.tec9];
+  const cards = [P.watch, P.drone, P.keys];
   scenes.push({
     file: 'screenshot-2-details.png', size: [1280, 800],
     html: page('PricePeel', `<div class="scene">
@@ -178,15 +181,15 @@ const scenes = [];
         <div class="foot">Shipping is added for regular items, not for Choice or Bundle deals.</div>
       </div>
       <div class="stage"><div class="grid" style="grid-template-columns: repeat(3, 250px)">${
-        cards.map((p) => card(p, 250, p === P.toyKit ? 'demo-hover-target' : '')).join('')}</div></div>
+        cards.map((p) => card(p, 250, p === P.drone ? 'demo-hover-target' : '')).join('')}</div></div>
     </div>`, bridgeScript(planOf(cards)) + `
 setTimeout(() => { const c = document.querySelector('.demo-hover-target'); if (c) c.classList.add('demo-hover'); }, 1500);`),
   });
 }
 
 { // 3. progress corners
-  const cards = [P.toyKit, P.slr, P.ebb, P.plasma, P.m416c, P.rifle];
-  const modes = { [P.slr.id]: 'loading', [P.ebb.id]: 'queued', [P.plasma.id]: 'queued', [P.m416c.id]: 'queued', [P.rifle.id]: 'idle', [P.m416b.id]: 'idle' };
+  const cards = [P.drone, P.projector, P.lamps, P.white, P.lantern, P.desk];
+  const modes = { [P.projector.id]: 'loading', [P.lamps.id]: 'queued', [P.white.id]: 'queued', [P.lantern.id]: 'queued', [P.desk.id]: 'idle' };
   const chip = (cls) => `<div class="chip"><div class="pricepeel-peel ${cls}"><div class="pricepeel-peel-under"><div class="pricepeel-peel-dots"><i></i><i></i><i></i></div><svg class="pricepeel-peel-ring" viewBox="0 0 12 12"><circle class="pricepeel-ring-track" cx="6" cy="6" r="4.5"/><circle class="pricepeel-ring-fill" cx="6" cy="6" r="4.5" pathLength="100" style="stroke-dashoffset:45;animation:none"/></svg></div><svg class="pricepeel-peel-flap" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#eee" d="M0 0 C24 0 100 76 100 100 C96 84 70 71 30 70 C29 30 16 4 0 0 Z"/></svg></div></div>`;
   scenes.push({
     file: 'screenshot-3-progress.png', size: [1280, 800],
@@ -228,6 +231,7 @@ setTimeout(() => { const c = document.querySelector('.demo-hover-target'); if (c
 async function loadImages() {
   const imgs = new Map();
   for (const p of Object.values(P)) {
+    if (p.file) { imgs.set(`/img/${p.id}.jpg`, fs.readFileSync(p.file)); continue; }
     const res = await fetch(p.img, { headers: { Referer: 'https://www.aliexpress.com/' } });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${p.img}`);
     imgs.set(`/img/${p.id}.jpg`, Buffer.from(await res.arrayBuffer()));
