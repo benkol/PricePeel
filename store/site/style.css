@@ -103,6 +103,7 @@ footer { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; font-size: 13px
 .demo-title { padding: 10px 14px 2px; height: 42px; overflow: hidden; color: #444; }
 .demo-price { padding: 4px 14px 14px; font-size: 20px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; }
 .demo-note { font-size: 12px; font-weight: 600; color: #8a94a0; }
+.demo-caption { position: absolute; right: 0; bottom: -6px; margin: 0; font-size: 12px; letter-spacing: 0.04em; color: #8fa0b0; }
 .demo-card.back .demo-title { font-size: 12px; height: 38px; }
 .demo-card.back .demo-price { font-size: 17px; }
 
